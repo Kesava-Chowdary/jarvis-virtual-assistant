@@ -1,0 +1,5 @@
+NEWS_API = "d042001da20f45478fad8eb954a3ab69"  # API key for NewsAPI
+
+WEATHER_API = "66af135ff3ef3167802bbe5a9f1c83bb" # API key for weatherAPI
+
+GEMINI_API = "AQ.Ab8RN6JoqRfWtr5x0W7pODL4MzWPjldkvr9DLBka2IPcaK0J1A"
