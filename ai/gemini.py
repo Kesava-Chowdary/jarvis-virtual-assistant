@@ -1,5 +1,6 @@
 from google import genai
 from config import GEMINI_API
+from ai.memory import add_user, add_jarvis, get_context
 
 # Create Gemini client
 client = genai.Client(api_key=GEMINI_API)
@@ -8,17 +9,24 @@ client = genai.Client(api_key=GEMINI_API)
 def ask_ai(question):
     try:
 
+        add_user(question)
+
+        context = get_context()
+
         prompt = f"""
 You are Jarvis, an intelligent AI desktop assistant.
 
-Instructions:
-- Answer naturally and accurately.
-- If the user asks for code, provide complete working code.
-- If the user asks for a detailed explanation, provide one.
-- Otherwise, answer normally.
-- Do not use Markdown headings unless the user requests them.
+Previous Conversation:
+{context}
 
-User:
+Instructions:
+- Continue the conversation naturally.
+- Remember previous messages.
+- Answer accurately.
+- If the user asks for code, provide complete working code.
+- Do not mention that you were given conversation history.
+
+Current User Message:
 {question}
 """
 
@@ -27,7 +35,11 @@ User:
             contents=prompt
         )
 
-        return response.text.strip()
+        answer = response.text.strip()
+
+        add_jarvis(answer)
+
+        return answer
 
     except Exception as e:
         print("Gemini Error:", e)

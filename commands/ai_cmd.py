@@ -1,4 +1,4 @@
-from ai import ask_ai
+from ai.gemini import ask_ai
 
 
 def handle(command, speak):
